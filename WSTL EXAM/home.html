@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Traveler's Forge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contacts</a>
+  </nav>
+
+  <section id="home">
+    <div class="home-text">
+      <h1 class="fade-in">Traveler’s Forge</h1>
+      <p class="fade-in">
+        Step into a sanctum where relics are wrought with care and purpose. For the daring, the dreamers, and the destined — your journey begins here. 
+        Within these halls, every blade carries a story, every artifact whispers of forgotten ages, and every forge-fire burns with promise. 
+        This is not merely a marketplace, but a haven for those who seek more than the ordinary.
+      </p>
+      
+    </div>
+    <div class="home-bg"></div>
+  </section>
+  
+
+  <footer>
+    <p>© 2025 Traveler's Forge — May your path be ever lit.</p>
+  </footer>
+
+  <script>
+    const hours = new Date().getHours();
+    let greet = "Welcome, Traveler";
+    if (hours < 12) greet = "Dawn rises, Traveler";
+    else if (hours < 18) greet = "The sun wanes, Traveler";
+    else greet = "Night falls, Traveler";
+    document.getElementById("greeting").innerText = greet;
+  </script>
+</body>
+</html>
