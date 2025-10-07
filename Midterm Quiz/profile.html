@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traveler Profile | Travelers Forge</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', serif;
+      background: #121212 url('profile-bg.jpg') no-repeat center/cover;
+      color: #f0e6d2;
+      padding: 20px;
+      text-align: center;
+    }
+    h1, h2 {
+      color: #e8c170;
+    }
+    section {
+      background: rgba(0,0,0,0.6);
+      border: 2px solid #e8c170;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 15px auto;
+      max-width: 500px;
+    }
+    button {
+      background-color: #e8c170;
+      border: none;
+      padding: 8px 15px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+    button:hover {
+      background-color: #f7d87e;
+    }
+    input {
+      padding: 6px;
+      border-radius: 5px;
+      border: none;
+      width: 70%;
+    }
+    a {
+      color: #e8c170;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Traveler’s Profile</h1>
+  <a href= "home.html"> Back to Forge</a>
+
+  <section id="greeting">
+    <h2>Message from the Guild</h2>
+    <p id="greetingText"></p>
+  </section>
+
+  <section id="player-profile">
+    <h2>Your Adventurer</h2>
+    <p id="playerInfo"></p>
+  </section>
+
+  <section id="shop">
+    <h2>Blacksmith’s Forge</h2>
+    <ul id="itemList"></ul>
+    <p id="shopMessage"></p>
+  </section>
+
+  <section id="inventory">
+    <h2>Your Inventory</h2>
+    <ul id="inventoryList"></ul>
+  </section>
+
+  <section id="rename">
+    <h2>Rename Traveler</h2>
+    <input type="text" id="renameInput" placeholder="Enter new name">
+    <button onclick="renamePlayer()">Save Name</button>
+    <p id="renameMessage"></p>
+  </section>
+
+  <script>
+    let player = {
+      name: "Ezra",
+      gold: 100000,
+      inventory: []
+    };
+
+    document.getElementById("playerInfo").textContent =
+      `${player.name} — ${player.gold} gold`;
+
+    let hour = new Date().getHours();
+    let greeting;
+    if (hour < 12) greeting = "Good morning, traveler. The day is young!";
+    else if (hour < 18) greeting = "Good afternoon, adventurer. Keep your blade sharp.";
+    else greeting = "Good evening, wanderer. Rest well under the stars.";
+
+    document.getElementById("greetingText").textContent = greeting;
+
+    let items = [
+      { name: "Ironbound Helm", price: 120 },
+      { name: "Traveler’s Cloak", price: 85 },
+      { name: "Knight’s Shield", price: 200 },
+      { name: "Steel Gauntlets", price: 150 },
+      { name: "Wanderer’s Boots", price: 95 },
+      { name: "Umbral Requiem", price: 170 }
+    ];
+
+    function displayItems() {
+      let listHTML = "";
+      for (let item of items) {
+        listHTML += `
+          <li>
+            ${item.name} — ${item.price} gold
+            <button onclick="buyItem('${item.name}', ${item.price})">Buy</button>
+          </li>`;
+      }
+      document.getElementById("itemList").innerHTML = listHTML;
+    }
+
+    displayItems();
+
+    function buyItem(itemName, itemPrice) {
+      if (player.gold >= itemPrice) {
+        player.gold -= itemPrice;
+        player.inventory.push(itemName);
+        updateInventory();
+        document.getElementById("shopMessage").textContent =
+          `You bought ${itemName}! Remaining gold: ${player.gold}`;
+      } else {
+        document.getElementById("shopMessage").textContent =
+          `Not enough gold for ${itemName}.`;
+      }
+      document.getElementById("playerInfo").textContent =
+        `${player.name} — ${player.gold} gold`;
+    }
+
+    function updateInventory() {
+      let invHTML = "";
+      for (let item of player.inventory) {
+        invHTML += `<li>${item}</li>`;
+      }
+      document.getElementById("inventoryList").innerHTML =
+        invHTML || "<li>No items yet.</li>";
+    }
+
+    function renamePlayer() {
+      let input = document.getElementById("renameInput").value.trim();
+      if (input.length === 0) {
+        document.getElementById("renameMessage").textContent =
+          "Please enter a valid name.";
+      } else {
+        player.name = input.charAt(0).toUpperCase() + input.slice(1);
+        document.getElementById("renameMessage").textContent =
+          `Traveler renamed to ${player.name}`;
+        document.getElementById("playerInfo").textContent =
+          `${player.name} — ${player.gold} gold`;
+      }
+    }
+  </script>
+</body>
